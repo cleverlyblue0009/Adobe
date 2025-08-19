@@ -14,14 +14,14 @@ load_dotenv()
 
 def main():
     host = os.getenv("HOST", "0.0.0.0")
-    port = int(os.getenv("PORT", 8000))
-    debug = os.getenv("DEBUG", "true").lower() == "true"
+    port = int(os.getenv("PORT", 8080))
+    debug = os.getenv("DEBUG", "false").lower() == "true"
     
     print(f"Starting DocuSense API on {host}:{port}")
     print(f"Debug mode: {debug}")
     
     # Check for required environment variables
-    required_vars = ["GEMINI_API_KEY", "AZURE_SPEECH_KEY"]
+    required_vars = ["ADOBE_EMBED_API_KEY", "GOOGLE_APPLICATION_CREDENTIALS", "GEMINI_MODEL", "AZURE_TTS_KEY", "AZURE_TTS_ENDPOINT"]
     missing_vars = [var for var in required_vars if not os.getenv(var)]
     
     if missing_vars:
